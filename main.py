@@ -11,7 +11,8 @@ LINE = (
 
 
 def main() -> None:
-    targets = ["/output/entry.txt", "entry.txt"]
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    targets = [os.path.join(output_dir, "entry.txt")]
     for target in targets:
         try:
             directory = os.path.dirname(target)
